@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Save Session</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Save Session</h1>
+    <div class="io">
+      <button type="button" id="export" class="link">Export</button>
+      <label class="link">Import<input type="file" id="import" accept=".json,.txt" hidden></label>
+    </div>
+  </header>
+
+  <form id="save-form">
+    <input id="name" type="text" placeholder="Session name (optional)" autocomplete="off">
+    <div class="row">
+      <select id="scope" aria-label="Which tabs to save">
+        <option value="all">All windows</option>
+        <option value="current">This window</option>
+      </select>
+      <button type="submit" class="primary">Save tabs</button>
+    </div>
+  </form>
+
+  <p id="status" role="status" hidden></p>
+
+  <ul id="sessions"></ul>
+  <p id="empty" hidden>No saved sessions yet.</p>
+
+  <template id="session-tpl">
+    <li class="session">
+      <div class="head">
+        <button type="button" class="toggle" aria-expanded="false" title="Show tabs">▸</button>
+        <div class="meta">
+          <span class="name" title="Double-click to rename"></span>
+          <span class="sub"></span>
+        </div>
+        <button type="button" class="restore primary">Restore</button>
+        <button type="button" class="delete" title="Delete">✕</button>
+      </div>
+      <ol class="tabs" hidden></ol>
+    </li>
+  </template>
+</body>
+</html>
